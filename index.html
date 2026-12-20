@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Chess.Net – Schach gegen 30 Bots</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Chess.Net Startseite"><span class="brand-icon">♞</span> Chess<span>.Net</span></a>
+      <span class="online-label"><i></i> Lokales Spiel</span>
+    </header>
+
+    <section class="layout" aria-label="Schachspiel">
+      <div class="game-area">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">SPIELEN</p>
+            <h1>Schach gegen den Bot</h1>
+          </div>
+          <button class="icon-button" id="flip-board" type="button" aria-label="Brett drehen" title="Brett drehen">⟳</button>
+        </div>
+
+        <div class="player-card opponent-card">
+          <span class="avatar bot-avatar">♟</span>
+          <div class="player-details"><strong id="opponent-name">Bot 01</strong><span id="opponent-elo">600 Elo</span></div>
+          <span class="turn-indicator" id="opponent-indicator" aria-label="Am Zug"></span>
+        </div>
+
+        <div class="board-wrap">
+          <div class="rank-labels" id="rank-labels" aria-hidden="true"></div>
+          <div class="chessboard" id="board" role="grid" aria-label="Schachbrett"></div>
+          <div class="file-labels" id="file-labels" aria-hidden="true"></div>
+        </div>
+
+        <div class="player-card human-card">
+          <span class="avatar human-avatar">♙</span>
+          <div class="player-details"><strong>Du</strong><span id="human-color">Weiß</span></div>
+          <span class="turn-indicator" id="human-indicator" aria-label="Am Zug"></span>
+        </div>
+
+        <div class="status-bar" id="game-status" role="status" aria-live="polite">
+          <span class="status-dot"></span><span id="status-text">Dein Zug</span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="panel-section">
+          <p class="eyebrow">GEGNER</p>
+          <label for="bot-select">Bot auswählen</label>
+          <select id="bot-select"></select>
+          <div class="rating-card">
+            <span class="rating-icon">♟</span>
+            <div><span class="rating-caption">Spielstärke</span><strong id="rating-value">600 <small>ELO</small></strong></div>
+            <span class="rating-tag">BOT</span>
+          </div>
+          <p class="rating-note">30 Spielstufen von 600 bis 2920 Elo. Die Werte sind geschätzte Stärken, keine offiziellen Turnier-Ratings.</p>
+        </section>
+
+        <section class="panel-section settings-section">
+          <p class="eyebrow">SPIELEINSTELLUNGEN</p>
+          <label for="color-select">Du spielst als</label>
+          <select id="color-select">
+            <option value="w">Weiß</option>
+            <option value="b">Schwarz</option>
+          </select>
+          <button class="primary-button" id="new-game" type="button">Neues Spiel <span>↗</span></button>
+          <button class="secondary-button" id="undo-move" type="button">Letzten Zug zurücknehmen</button>
+        </section>
+
+        <section class="panel-section moves-section">
+          <div class="moves-heading"><p class="eyebrow">PARTIE</p><span id="move-count">0 Züge</span></div>
+          <ol class="move-list" id="move-list" aria-label="Zugliste"><li class="empty-moves">Die Züge erscheinen hier.</li></ol>
+        </section>
+      </aside>
+    </section>
+    <footer>Chess.Net <span>·</span> Wähle einen Bot und starte deine Partie.</footer>
+  </main>
+  <script src="chess-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
